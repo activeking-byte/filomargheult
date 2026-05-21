@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filosofia – Nietzsche, Freud, Post-positivismo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg2: #181614;
+    --bg3: #221f1b;
+    --card: #1c1a17;
+    --border: #2e2a24;
+    --accent: #c8a96e;
+    --accent2: #7eb8a4;
+    --accent3: #b87a8c;
+    --text: #e8e0d4;
+    --text2: #a89e90;
+    --text3: #6e6358;
+    --nietzsche: #c8a96e;
+    --freud: #7eb8a4;
+    --epistem: #b87a8c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15,14,12,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 2rem;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin-right: 2rem;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 1rem;
+    line-height: 52px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-right: 1px solid var(--border);
+  }
+  .nav-links a:first-child { border-left: 1px solid var(--border); }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a.n { color: var(--nietzsche); }
+  .nav-links a.f { color: var(--freud); }
+  .nav-links a.e { color: var(--epistem); }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 7rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 20%, rgba(200,169,110,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(126,184,164,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    max-width: 580px;
+    color: var(--text2);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+  }
+  .hero-chips {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+  .chip.n { border-color: var(--nietzsche); color: var(--nietzsche); }
+  .chip.f { border-color: var(--freud); color: var(--freud); }
+  .chip.e { border-color: var(--epistem); color: var(--epistem); }
+
+  /* ── WRAPPER ─────────────────────────── */
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* ── SECTION ─────────────────────────── */
+  section {
+    padding: 5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 3.5rem;
+    color: var(--border);
+    line-height: 1;
+    user-select: none;
+  }
+  .section-title-block {}
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.25rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-title.n { color: var(--nietzsche); }
+  .section-title.f { color: var(--freud); }
+  .section-title.e { color: var(--epistem); }
+
+  /* ── PROSE ───────────────────────────── */
+  p { margin-bottom: 1.2rem; color: var(--text2); }
+  p strong { color: var(--text); font-weight: 400; }
+  p em { font-style: italic; color: var(--text); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 2.5rem 0 0.8rem;
+  }
+  h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin: 2rem 0 0.6rem;
+  }
+
+  /* ── CALLOUT ─────────────────────────── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.5rem;
+    margin: 1.8rem 0;
+    background: rgba(200,169,110,0.05);
+    border-radius: 0 4px 4px 0;
+  }
+  .callout.f { border-color: var(--freud); background: rgba(126,184,164,0.05); }
+  .callout.e { border-color: var(--epistem); background: rgba(184,122,140,0.05); }
+  .callout p { color: var(--text); margin: 0; font-style: italic; }
+
+  /* ── TIMELINE ────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5rem; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.8rem;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 0.55rem;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-3px);
+  }
+  .tl-item.f::before { background: var(--freud); }
+  .tl-year {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.2rem;
+  }
+  .tl-text { color: var(--text2); }
+  .tl-text strong { color: var(--text); }
+
+  /* ── GRID CARDS ──────────────────────── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .card-title span {
+    display: block;
+    font-size: 0.68rem;
+    font-family: 'Source Serif 4', serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--nietzsche);
+    margin-bottom: 0.3rem;
+  }
+  .card-title span.f { color: var(--freud); }
+  .card p { font-size: 0.9rem; margin: 0; }
+
+  /* ── TABLE ───────────────────────────── */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(46,42,36,0.5);
+    color: var(--text2);
+    vertical-align: top;
+  }
+  td strong { color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+
+  /* ── SCHEMA ──────────────────────────── */
+  .schema {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    margin: 1.8rem 0;
+  }
+  .schema-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .schema-row {
+    display: flex;
+    align-items: stretch;
+    gap: 1px;
+    margin-bottom: 1px;
+  }
+  .schema-cell {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    background: var(--card);
+    font-size: 0.88rem;
+  }
+  .schema-cell.head {
+    background: rgba(200,169,110,0.08);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .schema-cell.head.f { background: rgba(126,184,164,0.08); color: var(--freud); }
+
+  /* ── NOTE MISSING ────────────────────── */
+  .missing {
+    background: rgba(184,122,140,0.07);
+    border: 1px dashed var(--epistem);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin: 2rem 0;
+  }
+  .missing-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--epistem);
+    margin-bottom: 0.4rem;
+  }
+  .missing p { font-size: 0.9rem; margin: 0; }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--text3);
+    font-size: 0.8rem;
+  }
+
+  /* ── RESPONSIVE ──────────────────────── */
+  @media (max-width: 680px) {
+    .wrap { padding: 0 1.2rem; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .section-num { font-size: 2.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-logo { font-size: 0.9rem; margin-right: 1rem; }
+  }
+
+  /* ── SCROLL ANIMATION ────────────────── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Filosofia</span>
+  <div class="nav-links">
+    <a href="#nietzsche-overview" class="n">Nietzsche</a>
+    <a href="#periodi" class="n">Periodi</a>
+    <a href="#apollineo" class="n">Apollo/Dioniso</a>
+    <a href="#morte-dio" class="n">Morte di Dio</a>
+    <a href="#superuomo" class="n">Superuomo</a>
+    <a href="#eterno-ritorno" class="n">Eterno ritorno</a>
+    <a href="#freud" class="f">Freud</a>
+    <a href="#inconscio" class="f">Inconscio</a>
+    <a href="#topiche" class="f">Topiche</a>
+    <a href="#postpositivismo" class="e">Post-positivismo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-tag">Materiale di studio · Filosofia moderna e contemporanea</p>
+  <h1>Crisi, <em>inconscio</em> e fine delle certezze</h1>
+  <p class="hero-desc">Un percorso attraverso Nietzsche, Freud e il dibattito post-positivista: tre grandi «decostruttori» delle illusioni della modernità.</p>
+  <div class="hero-chips">
+    <span class="chip n">Nietzsche</span>
+    <span class="chip f">Freud</span>
+    <span class="chip e">Post-positivismo</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 1 – NIETZSCHE: CONTESTO E VITA        -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="nietzsche-overview">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <div class="section-title-block">
+      <p class="section-label">Nietzsche</p>
+      <h1 class="section-title n">Contesto, vita e interpretazioni</h1>
+    </div>
+  </div>
+
+  <div class="fade-in">
+  <p>Friedrich Nietzsche (1844–1900) è il più acuto interprete della crisi della civiltà occidentale nella seconda metà dell'Ottocento. Dopo le filosofie ottimistiche dell'idealismo e del positivismo, si fa strada nella cultura europea una visione della condizione umana più drammatica e disincantata, che mette a fuoco i lati negativi del progresso.</p>
+
+  <p>Nietzsche riprende Schopenhauer e coglie i segnali di incertezza propri di un'epoca dominata dalla scienza e dalla tecnica. Analizza la società di massa e la critica aspramente, accusandola di far perdere <strong>vitalità e creatività</strong> agli individui; al tempo stesso propone vie di riscatto dai condizionamenti filosofici, etici e religiosi che ostacolano la realizzazione umana. Il suo percorso lo porta ad abbattere i capisaldi della filosofia tradizionale — fiducia in una verità oggettiva e universale, metafisica, morale, religione — fino a proclamare la <em>morte di Dio</em>. Non si ferma però al nichilismo: cerca un superamento, affidato alla figura del <strong>Superuomo</strong> (o Oltreuomo).</p>
+
+  <h2>La critica alla società di massa</h2>
+  <p>Nietzsche si forma in un contesto culturale dominato da positivismo, socialismo e fiducia nella scienza. Critica tutti questi fenomeni come sintomi della massificazione della società, che comporta un livellamento degli individui, la loro sottomissione a un ideale mediocre, la perdita dell'identità e la riduzione a gregge. Positivismo, marxismo e socialismo ambiscono a una società di uguali, ma per Nietzsche si tratta di individui omologati asserviti alla <strong>«morale del gregge»</strong>.</p>
+  </div>
+
+  <h2 class="fade-in">Vita in sintesi</h2>
+  <div class="timeline fade-in">
+    <div class="tl-item">
+      <p class="tl-year">1844</p>
+      <p class="tl-text">Nasce a Röcken (Sassonia). Si iscrive a teologia, poi si laurea in <strong>filologia classica</strong>.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">~1865</p>
+      <p class="tl-text">Legge <em>Il mondo come volontà e rappresentazione</em> di Schopenhauer: svolta decisiva.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">1869</p>
+      <p class="tl-text">Ottiene la cattedra di <strong>lingua e letteratura greca</strong> all'Università di Basilea (a soli 24 anni, ancora prima di laurearsi formalmente).</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">1879</p>
+      <p class="tl-text">Rinuncia alla cattedra per ragioni di salute. Diventa un girovago in Europa alla ricerca di un clima favorevole.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">1889</p>
+      <p class="tl-text"><strong>Crollo psichico a Torino</strong>: l'«episodio del cavallo» (abbraccia un cavallo maltrattato). Scrive i «biglietti della pazzia». Muore nel 1900 senza aver ripreso l'attività filosofica.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Il dibattito su filosofia e malattia</h2>
+  <div class="grid-3 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Interpretazione positivista</span>La filosofia come malattia</p>
+      <p>La malattia mentale invalida l'intero pensiero: una mente malata produce una filosofia malata.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Interpretazione avanguardista</span>La malattia come risorsa</p>
+      <p>La sofferenza e la solitudine hanno permesso a Nietzsche di assumere un punto di vista anticonformista e «abissale».</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Interpretazione contemporanea</span>Irrilevanza storiografica</p>
+      <p>La filosofia va giudicata per quello che dice, indipendentemente dalle vicissitudini esistenziali dell'autore. Posizione prevalente oggi.</p>
+    </div>
+  </div>
+
+  <div class="callout fade-in">
+    <p>Lo stile aforistico e metaforico di Nietzsche non è segno di irrazionalità, ma scelta consapevole: l'aforisma abbatte i vecchi preconcetti e allude a un mondo di valori che ha perduto il carattere dell'assolutezza.</p>
+  </div>
+
+  <h2 class="fade-in">Nietzsche e il nazismo</h2>
+  <p class="fade-in">Le opere di Nietzsche furono raccolte dalla sorella Elisabeth nell'<em>Archivio Nietzsche</em> e da lei manipolate: in particolare, i frammenti della <em>Volontà di potenza</em> vennero montati enfatizzando la tematica dell'oltreuomo come «profeta di una nuova razza pura». Su questa interpretazione riduttiva il nazismo costruì la propria lettura. Il pensiero di Nietzsche è stato quindi rivalutato criticamente solo nel secondo dopoguerra, grazie all'edizione critica italiana curata da <strong>Giorgio Colli e Mazzino Montinari</strong>.</p>
+
+  <div class="table-wrap fade-in">
+    <table>
+      <thead>
+        <tr><th>Posizione</th><th>Lettura</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Nazificazione</strong></td><td>Nietzsche come teorico del nazismo e della razza superiore.</td></tr>
+        <tr><td><strong>Denazificazione</strong></td><td>Nietzsche come progressista, compagno di strada di Marx.</td></tr>
+        <tr><td><strong>Critica filologica (Colli-Montinari)</strong></td><td>I testi originali mostrano un pensiero incompatibile con il razzismo; la sorella aveva falsificato il corpus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 2 – I QUATTRO PERIODI                 -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="periodi">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <div class="section-title-block">
+      <p class="section-label">Nietzsche</p>
+      <h1 class="section-title n">I quattro periodi del pensiero</h1>
+    </div>
+  </div>
+
+  <div class="schema fade-in">
+    <p class="schema-title">Mappa dei periodi filosofici</p>
+    <div class="schema-row">
+      <div class="schema-cell head">Periodo</div>
+      <div class="schema-cell head">Anni</div>
+      <div class="schema-cell head">Tema centrale</div>
+      <div class="schema-cell head">Opera chiave</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Filologico-romantico</strong></div>
+      <div class="schema-cell">1872–1876</div>
+      <div class="schema-cell">Apollineo vs dionisiaco; decadenza occidentale</div>
+      <div class="schema-cell"><em>La nascita della tragedia</em></div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Illuministico / del mattino</strong></div>
+      <div class="schema-cell">1878–1882</div>
+      <div class="schema-cell">Critica distruttiva dei valori; morte di Dio</div>
+      <div class="schema-cell"><em>Umano, troppo umano; La gaia scienza</em></div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Del meriggio (maturo)</strong></div>
+      <div class="schema-cell">1883–1885</div>
+      <div class="schema-cell">Superuomo; eterno ritorno; volontà di potenza</div>
+      <div class="schema-cell"><em>Così parlò Zarathustra</em></div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Del tramonto</strong></div>
+      <div class="schema-cell">1886–1889</div>
+      <div class="schema-cell">Critica asperrima di morale e religione; genealogia</div>
+      <div class="schema-cell"><em>Al di là del bene e del male; Genealogia della morale</em></div>
+    </div>
+  </div>
+
+  <h2 class="fade-in">1° Periodo: filologico-romantico (1872–1876)</h2>
+  <p class="fade-in">Nietzsche compone saggi in cui ricerca filologica e riflessione sulla decadenza della civiltà si intrecciano. La principale opera è <em>La nascita della tragedia dallo spirito della musica</em> (1872), che manifesta grande ammirazione per Schopenhauer e per Wagner — in cui rivive lo spirito dionisiaco. Successivamente il rapporto con Wagner si rompe quando il musicista si converte al cristianesimo, abbandonando lo spirito vitalistico pagano.</p>
+
+  <p class="fade-in">In questo periodo scrive anche le <strong>Quattro considerazioni inattuali</strong> («inattuali» perché contrastano con le idee dominanti). La più importante è <em>Sull'utilità e il danno della storia per la vita</em>, una requisitoria contro lo storicismo: l'accumulo di sapere storico ha trasformato gli uomini in «enciclopedie ambulanti», spettatori passivi incapaci di creare nuova storia.</p>
+
+  <div class="callout fade-in">
+    <p>«Non esistono i fatti, ma solo le interpretazioni dei fatti.» — tema già presente nel saggio <em>Sulla verità e menzogna in senso extra-morale</em>, dove Nietzsche critica le pretese della scienza di raggiungere una verità universale assoluta.</p>
+  </div>
+
+  <h3 class="fade-in">I tre tipi di storia (da «Sull'utilità e il danno della storia»)</h3>
+  <div class="grid-3 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Tipo 1</span>Storia monumentale</p>
+      <p>Guarda al passato cercando modelli e maestri. Utile per combattere la rassegnazione, ma rischia di alterare il passato e produrre fanatismo o paralisi.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tipo 2</span>Storia antiquaria</p>
+      <p>Guarda con amore alle proprie radici. Utile per il senso di continuità, ma rischia di limitarci alla nostra sola tradizione, distaccandoci dal presente.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tipo 3</span>Storia critica</p>
+      <p>Porta il passato «davanti a un tribunale» per liberarsene. Rischia però l'illusione di poter spezzare completamente i legami col passato.</p>
+    </div>
+  </div>
+  <p class="fade-in">Il rimedio all'eccesso storicistico è l'<strong>oblio</strong> (detto «antistorico»): non cancellare la storia, ma liberarsi dall'eccesso di nozionismo storico per mettere la storia al servizio della vita.</p>
+
+  <h2 class="fade-in">2° Periodo: illuministico / del mattino (1878–1882)</h2>
+  <p class="fade-in">Nietzsche si allontana da Wagner e smette di credere che l'arte possa da sola salvare la cultura. Apprezza la scienza non per le sue pretese di verità assoluta, ma per il suo <strong>metodo critico e antidogmatico</strong>: lo scienziato sospetta che dietro ogni «verità» si nascondano interessi particolari. La filosofia deve diventare scienza, ovvero adottare un metodo al tempo stesso <em>critico</em> (mette in dubbio ogni certezza) e <em>storico</em> (ogni verità è figlia del suo contesto).</p>
+
+  <p class="fade-in">In <em>Umano, troppo umano</em> Nietzsche decompone i valori spirituali nei loro elementi fondamentali e scopre che sono espressioni degli istinti e dei bisogni materiali degli uomini. In <em>La gaia scienza</em> introduce il tema della morte di Dio e annuncia l'arrivo di una nuova fase: la scienza «gaia», libera dalla tradizione e dalla ricerca di una verità certa e oggettiva, che torna a fare rivivere la realtà della terra e l'esperienza sensibile.</p>
+
+  <h2 class="fade-in">3° Periodo: del meriggio / maturo (1883–1885)</h2>
+  <p class="fade-in">Il testo centrale è <em>Così parlò Zarathustra</em> (1883–1885), scritto con stile aforistico e simbolico. Il sottotitolo «un libro per tutti e per nessuno» indica che si rivolge a chi è capace di superare l'uomo vecchio. Le tematiche originali di questo periodo sono: l'<strong>eterno ritorno dell'uguale</strong>, la figura del <strong>superuomo</strong>, la <strong>volontà di potenza</strong>. (Vedi sezioni dedicate.)</p>
+
+  <h2 class="fade-in">4° Periodo: del tramonto (1886–1889)</h2>
+  <p class="fade-in">Con opere come <em>Al di là del bene e del male</em>, <em>Genealogia della morale</em>, <em>Il caso Wagner</em>, <em>Crepuscolo degli idoli</em>, <em>L'Anticristo</em> ed <em>Ecce homo</em>, Nietzsche critica morale e religione cristiana con toni sempre più aspri. Adotta una <strong>metodologia genealogica</strong>: risale a ritroso il cammino delle ideologie dell'Ottocento fino a rintracciarne l'origine nell'intellettualismo di Socrate e Platone, ritenuti gli artefici della svalutazione del mondo materiale e istintuale.</p>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 3 – APOLLINEO E DIONISIACO            -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="apollineo">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <div class="section-title-block">
+      <p class="section-label">Nietzsche</p>
+      <h1 class="section-title n">Apollineo e Dionisiaco</h1>
+    </div>
+  </div>
+
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Impulso apollineo</span>Ordine, forma, misura</p>
+      <p>Rappresenta la razionalità, la forma bella, la misura, il sogno lucido. Nella tragedia greca si esprime nell'azione e nel dialogo dei personaggi.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Impulso dionisiaco</span>Caos, vitalità, creazione</p>
+      <p>Rappresenta le forze istintive, la musica, il caos creativo, l'ebbrezza. Nella tragedia greca si esprime nel coro. È distruttivo ma anche vitalistico e generatore di nuovi significati.</p>
+    </div>
+  </div>
+
+  <p class="fade-in">Secondo Nietzsche, nelle tragedie di <strong>Eschilo e Sofocle</strong> i due impulsi coesistono armoniosamente. Con <strong>Euripide</strong> la ragione comincia a prevalere: ridimensionamento del coro, ampliamento delle parti dialogiche, valorizzazione del prologo come elemento razionalizzante. La tragedia muore, nasce la filosofia.</p>
+
+  <p class="fade-in">Il responsabile è <strong>Socrate</strong>: convinto che la realtà sia comprensibile con la ragione, soggioga passioni e istinti all'intelletto, eliminando tutto ciò che è dionisiaco. A partire da Socrate si inizia a confidare in un ordine razionale dato una volta per tutte — e da questo impoverimento nasce la <em>decadenza del mondo occidentale</em>.</p>
+
+  <div class="timeline fade-in">
+    <div class="tl-item">
+      <p class="tl-year">Socrate</p>
+      <p class="tl-text">Inaugura il razionalismo che rimuove le forze dionisiache creative.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">Platone</p>
+      <p class="tl-text">Porta avanti il processo: mondo delle idee contrapposto al mondo dei sensi.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">Cristianesimo</p>
+      <p class="tl-text">Svalutazione del corpo, degli istinti, della vita terrena.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">Razionalismo moderno e Illuminismo</p>
+      <p class="tl-text">Continuazione del razionalismo socratico.</p>
+    </div>
+    <div class="tl-item">
+      <p class="tl-year">Rivoluzione francese</p>
+      <p class="tl-text">Esito drammatico: ideali di uguaglianza che livellano l'individuo.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Nietzsche e Schopenhauer</h2>
+  <p class="fade-in">Nietzsche condivide la tesi del carattere doloroso e tragico dell'essere, ma rifiuta l'ascesi. Di fronte alla realtà di dolore, lotta e distruzione esistono due atteggiamenti possibili:</p>
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Schopenhauer / Cristianesimo</span>Rinuncia e fuga</p>
+      <p>Ascetismo: negazione della volontà di vivere (noluntas). Nietzsche lo rifiuta.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Nietzsche / Dioniso</span>Accettazione gioiosa</p>
+      <p>«Sì totale al mondo»: accettare la vita in tutti i suoi aspetti, incluso il dolore. L'arte è l'unica che sa davvero com'è il mondo.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 4 – MORTE DI DIO E NICHILISMO         -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="morte-dio">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <div class="section-title-block">
+      <p class="section-label">Nietzsche</p>
+      <h1 class="section-title n">La morte di Dio e il nichilismo</h1>
+    </div>
+  </div>
+
+  <p class="fade-in">Il tema della morte di Dio compare in <em>La gaia scienza</em> e si sviluppa nel famoso passo <em>L'annuncio dell'uomo folle</em>. Non è una dichiarazione ateistica banale: è la constatazione che i valori tradizionali su cui si reggeva la civiltà occidentale hanno perso ogni fondamento.</p>
+
+  <div class="callout fade-in">
+    <p>«Dio è la nostra più lunga menzogna» — l'idea di Dio incarna tutte le credenze escogitate dagli uomini per proteggersi dal caos e dall'ignoto. È servita a rassicurare e a dare ordine sociale, ma è un'illusione consolatoria.</p>
+  </div>
+
+  <h2 class="fade-in">Il testo: L'annuncio dell'uomo folle</h2>
+  <p class="fade-in">L'<strong>uomo folle</strong> (= il filosofo profeta) accende una lanterna di giorno e va al mercato a cercare Dio. Il richiamo è a Diogene di Sinope (detto «Socrate il pazzo»), l'antisocrate per eccellenza. Nel mercato trova degli atei che lo deridono: rappresentano l'ateismo <em>ottimistico e superficiale</em> degli intellettuali dell'Ottocento, che nega Dio ma continua ad affermare ideologie (socialismo, fraternità) che sono il frutto più maturo del pensiero cristiano.</p>
+
+  <h3 class="fade-in">Le tre catastrofi della morte di Dio</h3>
+  <div class="grid-3 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Immagine 1</span>Il mare si svuota</p>
+      <p>Non riusciamo più a saziare la sete di infinito che Dio riempiva.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Immagine 2</span>Si cancella l'orizzonte</p>
+      <p>Scompaiono i valori che facevano da riferimento alle nostre azioni.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Immagine 3</span>La terra si stacca dal sole</p>
+      <p>Scompare la fonte che illuminava e scaldava il pensiero umano.</p>
+    </div>
+  </div>
+
+  <p class="fade-in">L'uomo folle getta a terra la sua lanterna: la <em>ragione</em> non serve più a guidarci. Si rende conto di essere arrivato troppo presto: gli uomini non sono ancora pronti ad accettare le conseguenze della morte di Dio e cercano <strong>idoli sostitutivi</strong> (la scienza, lo Stato, la ragione stessa).</p>
+
+  <h2 class="fade-in">Due forme di nichilismo</h2>
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Forma debole</span>Nichilismo passivo</p>
+      <p>Atteggiamento di chi non regge la morte di Dio e si paralizza nel vuoto dei valori. È la condizione dell'«ultimo uomo».</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Forma forte</span>Nichilismo attivo</p>
+      <p>Lo spirito libero accetta il nichilismo e lo usa come trampolino per una nuova creazione di valori. È la condizione necessaria per diventare Superuomo.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">La teoria della verità come interpretazione</h2>
+  <p class="fade-in">Contro il positivismo (che crede nei fatti oggettivi e conoscibili) Nietzsche elabora una <strong>concezione prospettivistica della realtà</strong>: ogni rappresentazione del mondo è sempre solo parziale, fornisce una prospettiva particolare. Quella che chiamiamo «verità» è solo una delle infinite possibili interpretazioni che la mente umana può produrre, ed è la prospettiva che per vari motivi ha finito per prevalere sulle altre.</p>
+
+  <h2 class="fade-in">La morale: genealogia dei valori</h2>
+  <p class="fade-in">In <em>Genealogia della morale</em> Nietzsche vuole dimostrare che i principi morali non hanno origine divina ma nascono da dinamiche sociali. La storia della morale si spiega in due fasi:</p>
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>Fase</th><th>Chi?</th><th>Contenuto</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Morale dei signori</strong></td>
+          <td>Classe guerriera dominante</td>
+          <td>«Buono» = coraggioso, forte, dominante. «Cattivo» = debole, pauroso. (Lat. bonus &lt; duomus = guerriero)</td>
+        </tr>
+        <tr>
+          <td><strong>Morale degli schiavi (del gregge)</strong></td>
+          <td>Casta sacerdotale + popolo degli schiavi</td>
+          <td>Rovesciamento dei valori: umiltà, debolezza, castità diventano virtù; forza e salute diventano «male». Motivazione: <em>risentimento</em> e volontà di potere occulta.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fade-in">Questo rovesciamento avviene storicamente nel popolo ebraico e si ripete con il cristianesimo: il risentimento verso i romani invasori porta a un capovolgimento dei valori pagani. Il <strong>cristianesimo</strong> è per Nietzsche la religione anti-vitalistica per eccellenza: reprime ogni impulso naturale con il concetto di peccato, produce individui pieni di sensi di colpa e malati, ed è alla radice della decadenza europea.</p>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 5 – SUPERUOMO                         -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="superuomo">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <div class="section-title-block">
+      <p class="section-label">Nietzsche</p>
+      <h1 class="section-title n">Il Superuomo (Übermensch)</h1>
+    </div>
+  </div>
+
+  <p class="fade-in">«Übermensch» è stato tradotto in italiano come <strong>superuomo</strong> o <strong>oltreuomo</strong>. Gianni Vattimo preferisce «oltreuomo» per evitare la confusione con l'immagine muscolare del «Superman» (fumetto creato nel 1938 proprio in polemica con il nazismo). L'importante è tenere presente che non si tratta di una versione <em>potenziata</em> dell'uomo comune, ma di un essere <em>totalmente diverso</em>, capace di vivere secondo valori rinnovati.</p>
+
+  <h2 class="fade-in">Le tre metamorfosi (Così parlò Zarathustra)</h2>
+  <p class="fade-in">Zarathustra apre la predicazione con una parabola sulle tre trasformazioni dello spirito umano:</p>
+  <div class="schema fade-in">
+    <p class="schema-title">Fenomenologia dello spirito secondo Nietzsche</p>
+    <div class="schema-row">
+      <div class="schema-cell head">Animale</div>
+      <div class="schema-cell head">Significato</div>
+      <div class="schema-cell head">Corrisponde a</div>
+      <div class="schema-cell head">Motto</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Il cammello</strong></div>
+      <div class="schema-cell">Porta i pesi della tradizione (Dio, morale del «tu devi»)</div>
+      <div class="schema-cell">Periodo filologico-romantico</div>
+      <div class="schema-cell"><em>Tu devi</em></div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Il leone</strong></div>
+      <div class="schema-cell">Libero e indomabile; non crea ancora nuovi valori, ma crea lo spazio per accoglierli</div>
+      <div class="schema-cell">Periodo critico-illuministico</div>
+      <div class="schema-cell"><em>Io voglio</em></div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Il fanciullo</strong></div>
+      <div class="schema-cell">Innocenza e oblio come condizioni per una nuova umanità; vive con gioia e libertà</div>
+      <div class="schema-cell">Il Superuomo</div>
+      <div class="schema-cell"><em>Sì alla vita</em></div>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Caratteristiche del Superuomo</h2>
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Carattere 1</span>Eroe affermatore</p>
+      <p>Esprime l'impulso dionisiaco senza reprimerlo. Accetta la vita con gioia, anche negli aspetti più drammatici e dolorosi.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Carattere 2</span>Al di là del bene e del male</p>
+      <p>Non sottomette la propria volontà a un sistema di valori precostituito. Le sue azioni seguono l'impulso dionisiaco, non le norme sociali.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Carattere 3</span>Fedele alla terra</p>
+      <p>Nega qualsiasi vita ultraterrena. La sua unica realtà è la vita terrena: invita a non cedere all'illusione di un aldilà e ad accettare positivamente la propria mortalità.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Carattere 4</span>Creatore di valori</p>
+      <p>Supremo artista: non sostituisce il vecchio sistema di valori con uno nuovo (altrimenti sarebbe solo un nuovo Dio), ma crea valori come libere manifestazioni dell'uomo, senza pretesa di assolutezza.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Carattere 5</span>Portatore della volontà di potenza</p>
+      <p>Incarna la tendenza a esprimere apertamente la propria volontà di affermazione, a differenza degli uomini del gregge che la reprimono o la esprimono in modo occulto.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Carattere 6</span>Capace dell'eterno ritorno</p>
+      <p>Sa sopportare il «peso più grande»: l'idea che ogni istante della propria vita ritorni eternamente. Lo accetta con gioia attraverso l'<em>amor fati</em>.</p>
+    </div>
+  </div>
+
+  <div class="callout fade-in">
+    <p>Il Superuomo è ancora una figura <em>mitica</em>, un ideale: Nietzsche cita come precursori i guerrieri dell'aristocrazia antica, gli uomini del Rinascimento, Napoleone — ma nessuno di loro è il Superuomo compiuto.</p>
+  </div>
+
+  <h2 class="fade-in">Trasvalutazione dei valori</h2>
+  <p class="fade-in">La <strong>trasvalutazione</strong> non è creare una nuova tavola di valori che sostituisca la vecchia (sarebbe semplicemente un cambio di Dio). È piuttosto una diversa <em>modalità di rapportarsi ai valori stessi</em>: i valori vengono visti come libere manifestazioni dell'uomo e del suo estro, senza radici in certezze metafisiche e senza pretesa di assolutezza.</p>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 6 – ETERNO RITORNO E VOL. DI POTENZA  -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="eterno-ritorno">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">06</span>
+    <div class="section-title-block">
+      <p class="section-label">Nietzsche</p>
+      <h1 class="section-title n">Eterno ritorno e volontà di potenza</h1>
+    </div>
+  </div>
+
+  <h2 class="fade-in">L'eterno ritorno dell'uguale</h2>
+  <p class="fade-in">L'eterno ritorno è la dottrina secondo cui l'universo, in ogni suo istante e aspetto, è destinato a ripetersi eternamente sempre uguale a sé stesso. Ogni essere vivente è necessitato a rivivere la propria vita infinite volte, a ripensare ogni pensiero, a risentire ogni dolore. Il simbolo è il <strong>serpente che si morde la coda</strong>.</p>
+
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Concezione lineare (cristiana)</span>Il futuro come meta</p>
+      <p>Il senso della vita è sempre rimandato al futuro. L'attimo presente vale solo in relazione agli istanti successivi che conducono al paradiso. La vita terrena è svalutata come momento di passaggio.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Concezione ciclica (Nietzsche)</span>L'attimo come fine</p>
+      <p>Ogni istante contiene in sé il proprio valore e deve essere vissuto al massimo grado perché è destinato a ritornare. Non vi è meta finale: l'attimo ha valore in sé, indipendentemente da ciò che segue.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Il testo: La visione e l'enigma</h2>
+  <p class="fade-in">Nel <em>Così parlò Zarathustra</em>, Nietzsche espone l'eterno ritorno attraverso il racconto del profeta che ascende un impervio sentiero di montagna accompagnato dallo <strong>spirito di gravità</strong> (nano = metà talpa: simbolo delle dottrine del passato che opprimono l'uomo). Il nano esprime la dottrina in modo troppo semplice, provocando la reazione di Zarathustra.</p>
+
+  <p class="fade-in">Il racconto culmina in un sogno: un pastore quasi soffocato da un serpente nero che gli esce dalla bocca. Zarathustra gli grida di mordere e staccare la testa al serpente. Il pastore morde, sputa la testa lontano e si trasforma: è circondato dalla luce e ride. <em>Ridere e danzare</em> sono i tratti dionisiaci del Superuomo che ha accettato l'eterno ritorno.</p>
+
+  <h2 class="fade-in">Amor fati e libertà paradossale</h2>
+  <p class="fade-in">Se tutto ciò che accade è necessario, sembrerebbe non esserci spazio per la scelta. Il Superuomo risolve questa tensione con l'<strong>amor fati</strong>: non si limita ad accettare con rassegnazione il proprio destino, ma lo <em>desidera</em> attivamente. Come dice Zarathustra, la volontà riesce a redimere il tempo trasformando il «così fu» in «così volli che fosse».</p>
+
+  <div class="callout fade-in">
+    <p>Il passato non è una dimensione da subire passivamente, ma da assumere attivamente con un atto di responsabilità: «il passato ritorna perché io lo voglio, perché io ne sono il creatore e ho deciso di vivere ogni attimo nell'ottica dell'eternità».</p>
+  </div>
+
+  <h2 class="fade-in">La volontà di potenza</h2>
+  <p class="fade-in">La volontà di potenza è la caratteristica comune a tutti gli esseri viventi: non è un semplice istinto di conservazione, ma un <strong>istinto di auto-affermazione</strong>, un impulso a crescere e a volere sempre di più. Nel Superuomo si manifesta come tendenza ad affermare i propri valori e la propria prospettiva sul mondo.</p>
+
+  <div class="grid-3 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Dimensione 1</span>Forza creatrice</p>
+      <p>Impulso vitale che si esprime apertamente, senza mascherature. Affermare la propria esistenza e i propri valori.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Dimensione 2</span>Arte</p>
+      <p>Nella fase matura l'arte è redenzione estetica del mondo: non maschera per sopportare il dolore (come nella fase giovanile), ma forza creatrice che produce senso senza pretendere di attingere a una verità oggettiva.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Dimensione 3</span>Istinto di sopraffazione</p>
+      <p>Lato ambiguo: anche i sacerdoti nella <em>Genealogia della morale</em> esprimono volontà di potenza, ma in modo occulto e subdolo. Questa dimensione è stata strumentalizzata dal nazismo.</p>
+    </div>
+  </div>
+
+  <div class="missing fade-in">
+    <p class="missing-label">⚠ Contenuto mancante nel PDF</p>
+    <p>Il PDF fa riferimento a una <strong>dispensa esterna</strong> sulla teoria della sessualità di Nietzsche (o relativa all'interpretazione del nazismo), indicata come «VEDI DISPENSE». Il contenuto di quella dispensa non è presente nel file: se stai studiando questo argomento, verifica di avere il materiale aggiuntivo fornito dal professore.</p>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 7 – FREUD: VITA E CONTESTO            -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="freud">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">07</span>
+    <div class="section-title-block">
+      <p class="section-label">Freud</p>
+      <h1 class="section-title f">La nascita della psicoanalisi</h1>
+    </div>
+  </div>
+
+  <p class="fade-in">Sigmund Freud (1856–1939) è il padre della psicoanalisi. Con la sua dottrina ha rivoluzionato il modo di concepire l'io, la coscienza e la ragione: se prima l'uomo si guardava allo specchio e si vedeva come un soggetto forte e padrone di sé stesso, ora si scopre dominato da impulsi e tendenze di cui non ha pieno controllo, caratterizzato da violenti conflitti interiori. La psicoanalisi è considerata la <strong>terza grande rivoluzione della storia occidentale</strong>, dopo quella galileiana e quella darwiniana.</p>
+
+  <h2 class="fade-in">Formazione e prime ricerche</h2>
+  <div class="timeline fade-in">
+    <div class="tl-item f">
+      <p class="tl-year">1856</p>
+      <p class="tl-text">Nasce a Freiberg (Moravia). Si forma a Vienna; facoltà di medicina, attratto da scienze naturali e darwinismo.</p>
+    </div>
+    <div class="tl-item f">
+      <p class="tl-year">1881–1884</p>
+      <p class="tl-text">Lavora in laboratori di ricerca e al reparto di malattie nervose. Sperimenta la <strong>cocaina</strong> — scoprendone le qualità analgesiche — su sé stesso e sull'amico Fleischl (affetto da nevrite), convinto di poterne fare un sostituto della morfina. L'amico muore per dipendenza: un errore che pesa sulla vita di Freud.</p>
+    </div>
+    <div class="tl-item f">
+      <p class="tl-year">~1885</p>
+      <p class="tl-text">Borsa di studio a Parigi da <strong>Charcot</strong>, il massimo esperto di isteria. Approfondisce il metodo dell'ipnosi. Torna a Vienna e collabora con <strong>Josef Breuer</strong>.</p>
+    </div>
+    <div class="tl-item f">
+      <p class="tl-year">1895</p>
+      <p class="tl-text">Pubblica con Breuer gli <em>Studi sull'isteria</em>: il testo fondativo della psicoanalisi.</p>
+    </div>
+    <div class="tl-item f">
+      <p class="tl-year">1900</p>
+      <p class="tl-text">Pubblica <em>L'interpretazione dei sogni</em>: atto di nascita ufficiale della psicoanalisi.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Il caso di Anna O. e il metodo catartico</h2>
+  <p class="fade-in">Il caso di Anna O. (trattata da Breuer) fu determinante. La giovane soffriva di una forma grave di isteria: paralisi motorie, tosse nervosa, afasia, idrofobia. Sotto ipnosi si scoprì che da bambina aveva visto il cane della sua governante bere da un bicchiere: provò ripugnanza ma dimenticò l'episodio. Riportato alla coscienza sotto ipnosi, la paziente guarì dall'idrofobia.</p>
+
+  <p class="fade-in">Da questo caso Freud elabora il <strong>metodo catartico</strong>: l'ipnosi fa riaffiorare eventi dimenticati che, per il solo fatto di essere esternati, si «scaricano» delle energie negative accumulate per mancanza di sfogo. La scarica emotiva libera il paziente dai sintomi.</p>
+
+  <h2 class="fade-in">Perché vengono dimenticati certi fatti?</h2>
+  <p class="fade-in">Breuer e Freud si interrogano sul meccanismo dell'oblio e propongono due ipotesi diverse:</p>
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Ipotesi di Breuer</span>Stato ipnoide</p>
+      <p>Gli eventi vengono dimenticati perché vissuti in uno stato ai margini della coscienza (scosse emotive, esaurimento nervoso).</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Ipotesi di Freud</span>Rimozione per difesa</p>
+      <p>Gli eventi vengono dimenticati perché sono <em>spiacevoli o inaccettabili</em> per l'individuo. Nasce il concetto di <strong>rimozione</strong>.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">La sessualità come causa dei disturbi</h2>
+  <p class="fade-in">Continuando ad applicare il metodo catartico, Freud si accorge che in tutti i casi i fatti rievocati con l'ipnosi sono legati alla sfera erotica e all'infanzia. Inizialmente ipotizza un'aggressione sessuale reale; poi scopre che si tratta spesso di <em>fantasie</em>, ma comunque legate alla vita sessuale infantile. Questa scoperta crea una rottura definitiva con Breuer (per cui la sessualità era un tabù).</p>
+
+  <p class="fade-in">Tre elementi che resteranno nel nucleo della psicoanalisi:</p>
+  <ol style="padding-left: 1.4rem; color: var(--text2); margin-bottom: 1.2rem;">
+    <li style="margin-bottom: 0.5rem;">Meccanismo di difesa alla base delle patologie, difesa da qualcosa di spiacevole.</li>
+    <li style="margin-bottom: 0.5rem;">Gli elementi rimossi hanno un carattere sessuale.</li>
+    <li style="margin-bottom: 0.5rem;">L'infanzia come luogo di origine delle patologie.</li>
+  </ol>
+
+  <h2 class="fade-in">Abbandono dell'ipnosi</h2>
+  <p class="fade-in">Freud abbandona l'ipnosi per tre ragioni principali: (1) agisce sui sintomi tramite il potere di suggestione del terapeuta senza risolvere il conflitto interiore di base; (2) crea una forte dipendenza affettivo-erotica del paziente dal terapeuta; (3) non funziona con tutti i pazienti (solo i facilmente suggestionabili). La sostituisce con il <strong>metodo delle libere associazioni</strong>.</p>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 8 – INCONSCIO E SOGNI                 -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="inconscio">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">08</span>
+    <div class="section-title-block">
+      <p class="section-label">Freud</p>
+      <h1 class="section-title f">L'inconscio, i sogni e i sintomi</h1>
+    </div>
+  </div>
+
+  <h2 class="fade-in">La scoperta dell'inconscio</h2>
+  <p class="fade-in">La scoperta fondamentale di Freud è l'esistenza di processi psichici non consapevoli: la <strong>rimozione</strong> — meccanismo di difesa che consiste nell'eliminare dalla coscienza un'idea, un fatto o una tendenza inaccettabili — avviene all'insaputa del soggetto (a differenza della <em>repressione</em>, che è un cosciente tentativo di non pensare a qualcosa).</p>
+
+  <div class="callout f fade-in">
+    <p>La coscienza non è la totalità della psiche: è solo la «punta dell'iceberg». Sotto di essa si estende una zona buia, impenetrabile dalla ragione — l'inconscio — che influenza profondamente la vita consapevole.</p>
+  </div>
+
+  <h2 class="fade-in">I sogni: via regia all'inconscio</h2>
+  <p class="fade-in">In <em>L'interpretazione dei sogni</em> (1900) Freud individua nella <strong>vita onirica</strong> la via privilegiata per accedere all'inconscio. Il sogno esprime desideri non realizzati, respinti dalla coscienza (di natura prevalentemente sessuale) e quindi rimossi. Per aggirare la censura della coscienza, questi desideri si camuffano attraverso il <strong>lavoro onirico</strong>.</p>
+
+  <div class="schema fade-in">
+    <p class="schema-title">Struttura del sogno</p>
+    <div class="schema-row">
+      <div class="schema-cell head f">Livello</div>
+      <div class="schema-cell head f">Nome</div>
+      <div class="schema-cell head f">Descrizione</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Superficiale</strong></div>
+      <div class="schema-cell">Contenuto manifesto</div>
+      <div class="schema-cell">Ciò che ricordiamo e raccontiamo del sogno. Trae le immagini dagli avvenimenti della vita quotidiana recente. È ingannevole.</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Nascosto</strong></div>
+      <div class="schema-cell">Contenuto latente</div>
+      <div class="schema-cell">Insieme di tendenze, desideri e pulsioni inconsci che si esprimono in forma mascherata. Può riferirsi all'infanzia lontana.</div>
+    </div>
+  </div>
+
+  <h3 class="fade-in">Le tecniche del lavoro onirico</h3>
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Tecnica 1</span>Drammatizzazione</p>
+      <p>Converte il pensiero astratto (pulsioni rimosse) in scene concrete. I nessi logici vengono rimossi dalle scene.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tecnica 2</span>Condensazione</p>
+      <p>Un elemento acquista più significati oltre al proprio: più elementi latenti confluiscono in una singola immagine manifesta.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tecnica 3</span>Dispersione</p>
+      <p>Un elemento del contenuto latente viene ripetuto nella scena manifesta più volte, in scene diverse.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tecnica 4</span>Spostamento</p>
+      <p>L'attenzione viene spostata dall'elemento principale (quello che ha più a che fare col desiderio rimosso) a elementi secondari, per depistare la coscienza.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Lapsus e atti mancati (Psicopatologia della vita quotidiana, 1901)</h2>
+  <p class="fade-in">Le stesse forze che operano nei sintomi patologici e nei sogni si ritrovano nella vita quotidiana. I <strong>lapsus verbali</strong> (errori involontari nel parlare o nello scrivere) e gli <strong>atti mancati</strong> (dimenticanze, disattenzioni, piccoli incidenti) non sono casuali: sono segnali di un conflitto interiore. Una tendenza inconscia agisce sull'intenzione cosciente e la turba, camuffandosi per superare la censura.</p>
+
+  <div class="callout f fade-in">
+    <p>Come i sogni, i lapsus e gli atti mancati sono le «spie» di un'energia nascosta alla coscienza che tende a emergere. Comprenderli è un'altra via per giungere all'inconscio.</p>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 9 – LE DUE TOPICHE                    -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="topiche">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">09</span>
+    <div class="section-title-block">
+      <p class="section-label">Freud</p>
+      <h1 class="section-title f">Le due topiche e la terapia</h1>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Prima topica (fino al 1920)</h2>
+  <p class="fade-in">La psiche è descritta come un insieme di <em>zone distinte</em> (da <em>topos</em> = luogo):</p>
+
+  <div class="grid-3 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Zona 1</span>Coscienza</p>
+      <p>Solo la punta dell'iceberg. Ci pone in contatto con il mondo esterno ed elabora le risposte agli stimoli.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Zona 2</span>Pre-conscio</p>
+      <p>Contiene ricordi latenti, non presenti alla coscienza ma recuperabili con uno sforzo di memoria. Dimenticanze temporanee.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Zona 3</span>Inconscio</p>
+      <p>Grande serbatoio sotterraneo di ricordi, desideri e impulsi (prevalentemente sessuali) rimossi in modo permanente. Accessibile solo con tecniche particolari.</p>
+    </div>
+  </div>
+
+  <p class="fade-in">La <strong>censura</strong> controlla il passaggio tra le zone ed è paragonata a un «severo carceriere». Freud spiega la rimozione con una metafora: durante una conferenza, un disturbatore viene espulso da due persone del pubblico e tenuto fuori. Il luogo della conferenza = coscienza; il disturbatore = impulso rimosso; la stanza esterna = inconscio; i due uomini = meccanismo di rimozione.</p>
+
+  <h2 class="fade-in">Seconda topica (dopo il 1920 — <em>L'Io e l'Es</em>, 1923)</h2>
+  <p class="fade-in">La prima topica non riesce a spiegare dove collocare la censura stessa (è conscia o inconscia?). La seconda topica supera le «zone» e introduce tre <em>istanze funzionali</em>:</p>
+
+  <div class="schema fade-in">
+    <p class="schema-title">Le tre istanze della psiche</p>
+    <div class="schema-row">
+      <div class="schema-cell head f">Istanza</div>
+      <div class="schema-cell head f">Principio</div>
+      <div class="schema-cell head f">Natura</div>
+      <div class="schema-cell head f">Funzione</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Es</strong> (Esso)</div>
+      <div class="schema-cell">Piacere</div>
+      <div class="schema-cell">Inconscio, impersonale, irrazionale</div>
+      <div class="schema-cell">Vita pulsionale: impulsi sessuali e aggressivi che premono per essere soddisfatti. Non conosce bene né male.</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Super-Io</strong></div>
+      <div class="schema-cell">Morale</div>
+      <div class="schema-cell">Parzialmente inconscio</div>
+      <div class="schema-cell">Insieme dei valori e divieti introiettati dall'ambiente familiare e sociale. Coscienza morale e ideale dell'Io.</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Io</strong> (Ego)</div>
+      <div class="schema-cell">Realtà</div>
+      <div class="schema-cell">In parte conscio, in parte inconscio</div>
+      <div class="schema-cell">Mediatore: organizza le pulsioni dell'Es per realizzarle nel mondo reale compatibilmente con le norme del Super-Io e le esigenze del mondo esterno.</div>
+    </div>
+  </div>
+
+  <h2 class="fade-in">La nevrosi come squilibrio</h2>
+  <p class="fade-in">L'Io ha tre padroni esigenti: Es, Super-Io e mondo esterno. Quando non riesce a mantenerli in equilibrio, nasce la <strong>nevrosi</strong>. Non esiste una barriera netta tra psiche sana e psiche nevrotica: l'Io normale è quello che riesce a dare piccole soddisfazioni all'Es senza contravvenire alle norme del Super-Io.</p>
+
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Caso 1</span>Es troppo forte / Super-Io troppo debole</p>
+      <p>L'individuo mette in atto comportamenti considerati immorali dalla società: mancanza di freni inibitori.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Caso 2</span>Super-Io preponderante</p>
+      <p>I desideri dell'Es vengono confinati nell'inconscio, riemergono come sintomi nevrotici: ossessioni, fobie, conversioni isteriche.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Il metodo delle libere associazioni</h2>
+  <p class="fade-in">Il metodo non elimina le difese dell'Io, ma le <em>aggira</em>, creando condizioni in cui l'inconscio può emergere gradualmente. L'analista fa tre richieste al paziente: (1) <strong>rilassatezza</strong> (sdraiato sul lettino, analista dietro e fuori dal campo visivo); (2) <strong>obiettività</strong> (nessun giudizio su ciò che viene detto); (3) <strong>sincerità</strong> (riferire tutto ciò che passa per la mente, anche l'irrilevante).</p>
+
+  <p class="fade-in">Partendo da un sogno, un lapsus o un atto mancato, l'analista chiede al paziente di associare liberamente a ogni elemento. Le libere associazioni, una volta superata la <strong>resistenza</strong> (la forza che conserva nell'oblio gli impulsi rimossi), rivelano i contenuti inconsci: il flusso è attratto dagli elementi rimossi perché questi sono dotati di forte carica emotiva.</p>
+
+  <div class="callout f fade-in">
+    <p>Lo scopo ultimo della terapia psicoanalitica è allargare i confini della coscienza, riconquistando i territori perduti dell'inconscio. La guarigione avviene quando il paziente riesce a riportare alla coscienza i contenuti rimossi e a riconoscerne l'origine.</p>
+  </div>
+
+  <div class="missing fade-in">
+    <p class="missing-label">⚠ Contenuto mancante nel PDF</p>
+    <p>Il PDF fa esplicito riferimento a una <strong>dispensa esterna sulla teoria della sessualità di Freud</strong> (indicata come «DISPENSA SU TEORIA DELLA SESSUALITÀ»). Il contenuto non è presente nel file. Questa dispensa probabilmente tratta: le fasi dello sviluppo psicosessuale (orale, anale, fallica, di latenza, genitale), il complesso di Edipo e di Elettra, la libido e le sue trasformazioni. Verifica di avere il materiale fornito dal professore.</p>
+  </div>
+</div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SEZIONE 10 – POST-POSITIVISMO                 -->
+<!-- ══════════════════════════════════════════════ -->
+<section id="postpositivismo">
+<div class="wrap">
+  <div class="section-header fade-in">
+    <span class="section-num">10</span>
+    <div class="section-title-block">
+      <p class="section-label">Epistemologia</p>
+      <h1 class="section-title e">Post-positivismo e filosofia della scienza</h1>
+    </div>
+  </div>
+
+  <div class="missing fade-in">
+    <p class="missing-label">⚠ Sezione incompleta nel PDF</p>
+    <p>Le note su questa sezione nel PDF sono molto frammentarie, incomplete e in parte incomprensibili (con errori di battitura e frasi interrotte). Il materiale sembra provenire da appunti presi in parte in inglese durante una lezione. Ho ricostruito il nucleo concettuale in modo coerente con ciò che è presente, integrando solo i collegamenti essenziali per rendere comprensibile il discorso. Per uno studio approfondito, recupera il materiale del professore su Kuhn e Feyerabend.</p>
+  </div>
+
+  <p class="fade-in">L'<strong>epistemologia</strong> è la branca della filosofia che studia i fondamenti e i problemi della conoscenza scientifica. Dal XVII secolo, giustificare la conoscenza significa essenzialmente giustificare la scienza. Il positivismo ottocentesco celebra la scienza come motore del progresso — economico, tecnologico, morale — ma viene presto criticato da pensatori come Hume, che mettono in discussione le pretese di certezza del metodo induttivo.</p>
+
+  <h2 class="fade-in">Il post-positivismo: la scienza come impresa storica</h2>
+  <p class="fade-in">Nel clima della Guerra Fredda, nelle università americane nasce una nuova riflessione critica sulla scienza. I post-positivisti condividono alcune tesi fondamentali:</p>
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Tesi 1</span>La realtà è imperfettamente accessibile</p>
+      <p>La conoscenza scientifica non è una descrizione diretta della realtà, ma una sua approssimazione sempre perfettibile.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tesi 2</span>La scienza è fallibile</p>
+      <p>Le osservazioni scientifiche non sono sempre vere e possono essere corrette. La storia della scienza è storia di falsificazioni e revisioni, non solo di progressive scoperte.</p>
+    </div>
+  </div>
+
+  <h2 class="fade-in">Thomas Kuhn e i paradigmi scientifici</h2>
+  <p class="fade-in">Thomas Kuhn, storico e filosofo della scienza americano, introduce il concetto di <strong>paradigma</strong>: un modello di interpretazione del mondo condiviso dalla comunità scientifica. Il paradigma è un insieme di teorie, credenze e pratiche che costituisce il quadro entro cui i ricercatori lavorano — una sorta di «scatola» che definisce cosa è rilevante e come si fanno le domande.</p>
+
+  <p class="fade-in">Essere uno scienziato che «pensa fuori dalla scatola» ha un costo sociale altissimo: difficoltà a ottenere finanziamenti, esclusione da conferenze, isolamento nella comunità scientifica.</p>
+
+  <div class="schema fade-in">
+    <p class="schema-title">Il ciclo della scienza secondo Kuhn</p>
+    <div class="schema-row">
+      <div class="schema-cell head" style="background: rgba(184,122,140,0.08); color: var(--epistem);">Fase</div>
+      <div class="schema-cell head" style="background: rgba(184,122,140,0.08); color: var(--epistem);">Descrizione</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Scienza normale</strong></div>
+      <div class="schema-cell">La comunità scientifica condivide lo stesso paradigma, lo stesso linguaggio, gli stessi criteri di valutazione. I ricercatori risolvono «rompicapi» (puzzle solving) all'interno del quadro stabilito.</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Anomalie e crisi</strong></div>
+      <div class="schema-cell">Alcune anomalie non riescono a essere spiegate con il paradigma vigente; si accumulano e producono una crisi.</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Rivoluzione scientifica</strong></div>
+      <div class="schema-cell">Il vecchio paradigma viene sostituito da uno nuovo. Questa è una trasformazione, non necessariamente un «progresso» verso la verità.</div>
+    </div>
+    <div class="schema-row">
+      <div class="schema-cell"><strong>Incommensurabilità</strong></div>
+      <div class="schema-cell">Due paradigmi diversi non sono direttamente confrontabili: usano linguaggi e criteri diversi. Non è possibile definire oggettivamente quale sia «migliore».</div>
+    </div>
+  </div>
+
+  <p class="fade-in">Esempio: il sistema tolemaico ha funzionato bene per secoli — era «efficiente» all'interno del suo paradigma. Il passaggio a quello copernicano-galileiano non è stato un semplice miglioramento su una scala lineare, ma una trasformazione del quadro concettuale complessivo. Analogamente, fisica newtoniana, relatività einsteiniana e meccanica quantistica sono tre paradigmi non facilmente confrontabili.</p>
+
+  <div class="callout fade-in" style="border-color: var(--epistem); background: rgba(184,122,140,0.05);">
+    <p>L'importante contributo di Kuhn è aver introdotto la <em>sociologia</em> nell'epistemologia: il conformismo è più facile che rompere le regole, e questo fattore psicologico e sociale influenza l'evoluzione della scienza tanto quanto le evidenze empiriche.</p>
+  </div>
+
+  <h2 class="fade-in">Paul Feyerabend e l'anarchismo epistemologico</h2>
+  <p class="fade-in">Feyerabend radicalizza la posizione di Kuhn fino a sostenere che non esiste <em>nessun</em> metodo scientifico universalmente valido. La sua tesi provocatoria: la scienza non ha un fondamento teorico privilegiato rispetto ad altri modi di conoscere il mondo. «Anything goes» — qualsiasi approccio è legittimo. Questa posizione viene definita <strong>anarchismo epistemologico</strong>.</p>
+
+  <div class="grid-2 fade-in">
+    <div class="card">
+      <p class="card-title"><span>Tesi 1</span>Relativismo</p>
+      <p>Non esiste un unico metodo valido per fare scienza. Diversi approcci producono diversi risultati e non c'è criterio neutro per giudicarli.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tesi 2</span>Incommensurabilità radicale</p>
+      <p>Non è possibile confrontare teorie scientifiche e definire quale sia la «più vera»: non esiste una posizione neutra da cui fare questo giudizio.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tesi 3</span>La scienza è un'istituzione sociale</p>
+      <p>Il «costruzionismo sociale» della scienza: i fatti scientifici non si «scoprono» come se fossero già lì, ma si costruiscono all'interno di pratiche e istituzioni sociali.</p>
+    </div>
+    <div class="card">
+      <p class="card-title"><span>Tesi 4</span>Scienza libera in società libera</p>
+      <p>Il pluralismo metodologico è un valore: una società libera deve fare spazio a molteplici approcci alla conoscenza, senza privilegiare dogmaticamente la scienza ufficiale.</p>
+    </div>
+  </div>
+
+  <div class="missing fade-in">
+    <p class="missing-label">⚠ Contenuto presumibilmente mancante</p>
+    <p>Gli appunti nel PDF su questa sezione si interrompono bruscamente e contengono riferimenti a nomi poco chiari («Ties Cunn» sembra essere Thomas Kuhn; il secondo filosofo non è identificabile con certezza). È molto probabile che manchino appunti su <strong>Karl Popper</strong> (falsificazionismo) e <strong>Imre Lakatos</strong> (programmi di ricerca scientifica), figure centrali del dibattito post-positivista. Verifica il programma del corso.</p>
+  </div>
+</div>
+</section>
+
+
+<footer>
+  <p>Materiale ricostruito dal PDF di appunti — uso personale di studio · Alcune sezioni contengono integrazioni di collegamento minime; i punti mancanti sono segnalati esplicitamente.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
